@@ -181,6 +181,8 @@ in
 
   # rocq-mcp (pkgs/rocq-mcp): compile, verify, query, step through a proof
   # with pet. Its arguments are the package's: rocqPackages, rocq, rocqLibs.
+  # rocqPackages is rocqPackages_9_1 unless given: coq-lsp has no release
+  # past Rocq 9.1, so nixpkgs' rocqPackages (9.3) has no pet.
   #
   # No ROCQ_WORKSPACE: a file's project is found from its _RocqProject,
   # _CoqProject or dune-project, and what is compiled from a string is written
@@ -188,7 +190,9 @@ in
   mkRocqMcp =
     args:
     let
-      rocq-mcp = pkgs.callPackage ../pkgs/rocq-mcp args;
+      rocq-mcp = pkgs.callPackage ../pkgs/rocq-mcp (
+        { rocqPackages = pkgs.rocqPackages_9_1; } // args
+      );
     in
     {
       packages = [ rocq-mcp.toolchain ];

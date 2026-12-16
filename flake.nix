@@ -896,8 +896,11 @@
     # not have. rocq-mcp: Rocq/Coq proofs through `pet` (coq-lsp); it brings
     # its Rocq with it, rocq-mcp.toolchain (pkgs/rocq-mcp says how to choose
     # the libraries). pytanque is its client of pet. The one for Lean is
-    # nixpkgs' lean-lsp-mcp.
-    packages.x86_64-linux.rocq-mcp = pkgs.callPackage ./pkgs/rocq-mcp { };
+    # nixpkgs' lean-lsp-mcp. On Rocq 9.1: coq-lsp has no release past it, so
+    # nixpkgs' rocqPackages (9.3) has no pet.
+    packages.x86_64-linux.rocq-mcp = pkgs.callPackage ./pkgs/rocq-mcp {
+      rocqPackages = pkgs.rocqPackages_9_1;
+    };
     packages.x86_64-linux.pytanque = self.packages.x86_64-linux.rocq-mcp.pytanque;
 
     images.gensokyo-recovery =
