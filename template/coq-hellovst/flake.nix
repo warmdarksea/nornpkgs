@@ -23,7 +23,9 @@
           # impossible without it, so the template opts in explicitly.
           pkgs = import nixpkgs { inherit system; config.allowUnfree = true; };
 
-          cp = pkgs.rocqPackages;
+          # 9.1: past it nixpkgs has no coq-lsp (rocq-mcp's pet), and 9.3 has
+          # no VST, CompCert or ITree either
+          cp = pkgs.rocqPackages_9_1;
           inherit (cp) coq VST compcert ITree;
           coqVersion = coq.coq-version;
 
