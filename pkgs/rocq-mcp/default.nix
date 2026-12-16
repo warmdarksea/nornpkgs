@@ -7,7 +7,7 @@
 # that one. Another Rocq, or more libraries than the standard one (what they
 # need comes along):
 #
-#   rocq-mcp.override { rocqLibs = with rocqPackages; [ stdlib mathcomp ]; }
+#   rocq-mcp.override { rocqLibs = with rocqPackages_9_1; [ stdlib mathcomp ]; }
 #   rocq-mcp.override {
 #     rocqPackages = coqPackages;
 #     rocq = coqPackages.coq;
@@ -21,7 +21,10 @@
 # Nothing here goes to the network: fastmcp's look at PyPI for a newer
 # fastmcp, when it prints its banner, is turned off with the banner.
 #
-#   pkgs.callPackage ./pkgs/rocq-mcp { }
+# coq-lsp has no release past Rocq 9.1, so nixpkgs' rocqPackages (9.3) has
+# no pet: callers pass rocqPackages_9_1 (flake.nix, lib.mkRocqMcp).
+#
+#   pkgs.callPackage ./pkgs/rocq-mcp { rocqPackages = pkgs.rocqPackages_9_1; }
 {
   lib,
   python3,
