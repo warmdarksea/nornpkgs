@@ -248,7 +248,6 @@ in {
     dislocker
     ntfs3g
     vulkan-tools
-    bridge-utils
     xorg.xhost
     wayland-utils
     evtest
